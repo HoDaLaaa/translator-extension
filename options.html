@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>選取翻譯設定</title>
+  <link rel="stylesheet" href="options.css">
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>選取翻譯設定</h1>
+    <p>在網頁上用滑鼠選取外文，再點擊燈泡，即可查看繁體中文翻譯或單字解說。</p>
+    <form>
+      <label for="provider">翻譯服務</label>
+      <select id="provider" disabled>
+        <option value="openai">OpenAI</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="custom">自訂端點</option>
+      </select>
+      <div id="endpoint-field" hidden>
+        <label for="endpoint">Chat Completions 網址</label>
+        <input id="endpoint" type="url" placeholder="http://localhost:11434/v1/chat/completions"
+          aria-describedby="endpoint-help">
+        <small id="endpoint-help">輸入完整的 OpenAI 相容端點網址。Chrome 會要求該主機的存取權限。</small>
+      </div>
+      <label for="model">模型</label>
+      <input id="model" required spellcheck="false" autocomplete="off">
+      <label for="api-key" id="key-label">API 金鑰</label>
+      <input id="api-key" type="password" spellcheck="false" autocomplete="off" aria-describedby="key-help">
+      <small id="key-help">金鑰只保留在目前的 Chrome 工作階段。點擊燈泡後，選取的文字才會傳送至所選服務。</small>
+      <button type="submit" disabled>儲存設定</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

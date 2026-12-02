@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "選取翻譯",
+  "version": "1.0.0",
+  "description": "選取外文後點擊燈泡即可翻譯成繁體中文，單字另附釋義、用法及雙語例句。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.openai.com/*", "https://generativelanguage.googleapis.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "選取翻譯設定" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "all_frames": true
+  }]
+}
